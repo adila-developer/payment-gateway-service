@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="005" author="adila">
+        <comment>Create linking_sessions table for PayPal account linking</comment>
+
+        <createTable tableName="linking_sessions">
+            <column name="session_id" type="VARCHAR(36)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="user_id" type="VARCHAR(36)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="provider" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="token_id" type="VARCHAR(255)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="approve_url" type="VARCHAR(2048)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="status" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="billing_agreement_id" type="VARCHAR(255)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="payer_id" type="VARCHAR(255)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="payer_email" type="VARCHAR(255)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="expires_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="true"/>
+            </column>
+            <column name="completed_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="true"/>
+            </column>
+            <column name="version" type="BIGINT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createIndex indexName="idx_linking_sessions_user_id" tableName="linking_sessions">
+            <column name="user_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_linking_sessions_token_id" tableName="linking_sessions">
+            <column name="token_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_linking_sessions_billing_agreement_id" tableName="linking_sessions">
+            <column name="billing_agreement_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
